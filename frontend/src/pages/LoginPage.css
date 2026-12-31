@@ -1,0 +1,339 @@
+/* =========================================
+   THEME PALETTES (CRIMSON NOIR & MIDNIGHT VIOLET)
+   ========================================= */
+:root,
+[data-theme="crimson"] {
+  --diag-card-bg: rgba(16, 4, 7, 0.6);
+  --diag-card-border: rgba(255, 255, 255, 0.14);
+  --diag-slash-bg: linear-gradient(150deg, #8b1221 0%, #4a060f 100%);
+  --diag-accent: #fda4af;
+  --diag-btn-bg: linear-gradient(135deg, #8b1221 0%, #c81e32 100%);
+  --diag-btn-text: #ffffff;
+  --diag-btn-glow: rgba(200, 30, 50, 0.36);
+}
+
+[data-theme="violet"] {
+  --diag-card-bg: rgba(8, 6, 20, 0.62);
+  --diag-card-border: rgba(255, 255, 255, 0.15);
+  --diag-slash-bg: linear-gradient(150deg, #4b43e9 0%, #1c1568 100%);
+  --diag-accent: #e5a83c; /* 10% Golden Yellow */
+  --diag-btn-bg: linear-gradient(135deg, #e5a83c 0%, #f3be5c 100%);
+  --diag-btn-text: #040205;
+  --diag-btn-glow: rgba(229, 168, 60, 0.34);
+}
+
+/* =========================================
+   STAGE & FROSTED GLASS CARD
+   ========================================= */
+.auth-stage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.diag-card {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 520px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--diag-card-bg);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid var(--diag-card-border);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   SMOOTH DIAGONAL SLASH BACKGROUND
+   ========================================= */
+.diag-slash-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--diag-slash-bg);
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 63% 100%);
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: 1;
+}
+
+.diag-card.register-mode .diag-slash-bg {
+  clip-path: polygon(0 0, 55% 0, 37% 100%, 0 100%);
+}
+
+/* =========================================
+   FOUR POSITIONED PANELS (ZERO CLIPPING)
+   ========================================= */
+.diag-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Sign In Form (Left) */
+.diag-form-signin {
+  left: 0;
+  width: 45%;
+  padding: 42px 38px 42px 44px;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.diag-card.register-mode .diag-form-signin {
+  opacity: 0;
+  transform: translateX(-32px);
+  pointer-events: none;
+}
+
+/* Welcome Back Copy (Right) */
+.diag-copy-signin {
+  right: 0;
+  width: 39%;
+  padding: 42px 44px 42px 20px;
+  text-align: right;
+  align-items: flex-end;
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.diag-card.register-mode .diag-copy-signin {
+  opacity: 0;
+  transform: translateX(32px);
+  pointer-events: none;
+}
+
+/* Welcome Copy (Left, Register Mode) */
+.diag-copy-register {
+  left: 0;
+  width: 39%;
+  padding: 42px 20px 42px 44px;
+  text-align: left;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateX(-32px);
+  pointer-events: none;
+}
+
+.diag-card.register-mode .diag-copy-register {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Register Form (Right, Register Mode) */
+.diag-form-register {
+  right: 0;
+  width: 45%;
+  padding: 36px 44px 36px 38px;
+  opacity: 0;
+  transform: translateX(32px);
+  pointer-events: none;
+}
+
+.diag-card.register-mode .diag-form-register {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* =========================================
+   TYPOGRAPHY & MINIMAL UNDERLINE INPUTS
+   ========================================= */
+.diag-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--diag-accent);
+  margin-bottom: 6px;
+}
+
+.diag-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 26px;
+}
+
+.diag-error {
+  background: rgba(251, 113, 133, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fda4af;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+
+.diag-input-group {
+  margin-bottom: 18px;
+}
+
+.diag-input-group label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 4px;
+}
+
+.diag-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  transition: border-color 0.2s ease;
+}
+
+.diag-input-row:focus-within {
+  border-bottom-color: var(--diag-accent);
+}
+
+.diag-input-row input,
+.diag-input-row select {
+  width: 100%;
+  padding: 8px 28px 8px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.diag-input-row input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.diag-input-row select option {
+  background: #100c1c;
+  color: #ffffff;
+}
+
+.diag-icon,
+.diag-icon-btn {
+  position: absolute;
+  right: 2px;
+  color: rgba(255, 255, 255, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diag-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.diag-icon-btn:hover {
+  color: #ffffff;
+}
+
+.diag-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--diag-btn-bg);
+  color: var(--diag-btn-text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px var(--diag-btn-glow);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.diag-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.diag-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.diag-switch {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.diag-switch button {
+  background: none;
+  border: none;
+  color: var(--diag-accent);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+/* =========================================
+   WELCOME COPY ON DIAGONAL PANEL
+   ========================================= */
+.diag-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 16px;
+}
+
+.diag-hero {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--diag-accent);
+  margin-bottom: 14px;
+}
+
+.diag-hero em {
+  font-style: italic;
+}
+
+.diag-desc {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 240px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 760px) {
+  .diag-card {
+    min-height: 540px;
+  }
+  .diag-slash-bg,
+  .diag-copy-signin,
+  .diag-copy-register {
+    display: none;
+  }
+  .diag-form-signin,
+  .diag-form-register {
+    width: 100%;
+    padding: 36px 26px;
+  }
+}
